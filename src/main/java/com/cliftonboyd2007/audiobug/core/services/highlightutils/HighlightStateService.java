@@ -36,7 +36,8 @@ public final class HighlightStateService {
      * To obtain this service elsewhere, use {@link Project#getService(Class)}.
      * </p>
      */
-    public HighlightStateService() {}
+    public HighlightStateService() {
+    }
 
     /**
      * Updates the list of errors and warnings.
@@ -61,7 +62,9 @@ public final class HighlightStateService {
 
     /**
      * Returns an unmodifiable view of warnings for the current line.
+     * <p>
      * We do this to allow other parts of AudioBug to consume error/warning highlights without delegating the responsibility of ensuring immutability to those components.
+     * </p>
      *
      * @return unmodifiable view of the list of warning highlights.
      */

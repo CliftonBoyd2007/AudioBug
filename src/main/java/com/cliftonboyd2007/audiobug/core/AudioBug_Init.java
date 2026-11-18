@@ -81,7 +81,7 @@ public final class AudioBug_Init implements EditorFactoryListener {
             // Disable them anyway. If we can't determine the version number, it's probably best to turn them off in case we're running an EAP. The user can re-enable them manually if they so choose.
             feedbackService.setIsAudioBugCuesDisabled(true);
             feedbackService.announce(
-                    "Failed to check IDE version. AudioBug sound cues now disabled. To enable them, press Control + Alt/Option + L.",
+                    "Failed to check IDE version. AudioBug sound cues now disabled. To re-enable them, press Control + Alt/Option + L.",
                     true);
         }
     }

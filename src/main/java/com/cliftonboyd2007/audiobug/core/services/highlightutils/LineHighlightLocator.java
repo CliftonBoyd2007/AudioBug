@@ -92,11 +92,13 @@ public class LineHighlightLocator {
 
     /**
      * Updates the document instance field.
+     * <p>
      * We must do this to ensure that we are not pulling from a stale Document when the end-user moves from one to another.
+     * </p>
      *
      * @param newDocument The document the user has moved to.
      */
-    private void updateDocument(@NotNull Document newDocument) {
+    private void updateDocument(@NotNull final Document newDocument) {
 
         this.document = newDocument;
     }

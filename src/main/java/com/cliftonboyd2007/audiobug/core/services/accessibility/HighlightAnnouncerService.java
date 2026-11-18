@@ -84,6 +84,9 @@ public final class HighlightAnnouncerService {
 
     /**
      * Announces the highlight type of greatest precedence.
+     * <p>
+     * Errors have the highest precedence, followed by warnings, followed by other cues.
+     * </p>
      */
     private void announceHighlightType() {
         FeedbackService feedbackService = this.project.getService(FeedbackService.class);
@@ -106,7 +109,10 @@ public final class HighlightAnnouncerService {
 
     /**
      * Announces the highlight description at the given index in either list of highlights.
+     *
+     * <p>
      * When the end of either list is reached, AudioBug will then wrap around back to the start of the list to allow for continuous cycling by the user.
+     * </p>
      *
      * @param indexOfHighlight the index of the highlight whose description we want to announce
      */

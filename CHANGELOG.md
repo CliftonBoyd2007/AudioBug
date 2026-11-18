@@ -3,7 +3,11 @@
 # AudioBug Changelog
 
 ## [Unreleased]
+## [0.3.0-beta14] - 2026-11-18
 
+### Added 
+
+- Added initial implementation of parameter hint announcements. This implementation is unstabe.
 ## [0.3.0-beta13] - 2026-11-08
 
 ### Added

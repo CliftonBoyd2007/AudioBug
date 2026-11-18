@@ -61,7 +61,7 @@ public final class FeedbackService {
      * @param message                      the string to announce.
      * @param interruptCurrentSpeechOutput determine whether to interrupt current screen reader speech for this announcement.
      */
-    public void announce(@NotNull String message, boolean interruptCurrentSpeechOutput) {
+    public void announce(@NotNull final String message, final boolean interruptCurrentSpeechOutput) {
         AccessibleAnnouncerUtil.announce(this.accessibleEditorUIComponent, message, interruptCurrentSpeechOutput);
     }
 
@@ -79,7 +79,7 @@ public final class FeedbackService {
      * @see Accessible
      * @see AccessibleAnnouncerUtil
      */
-    public void updateAccessibleEditorUIComponent(@NotNull JComponent editorComponent) {
+    public void updateAccessibleEditorUIComponent(@NotNull final JComponent editorComponent) {
         this.accessibleEditorUIComponent = editorComponent.getAccessibleContext().getAccessibleParent();
 
 
@@ -91,7 +91,7 @@ public final class FeedbackService {
      * @param cue the cue to be played
      * @see Cue
      */
-    public void playCue(@NotNull Cue cue) {
+    public void playCue(@NotNull final Cue cue) {
         if (this.isAudioBugCuesDisabled) return;
         this.player.playCue(cue);
     }
@@ -101,6 +101,9 @@ public final class FeedbackService {
      * <p>
      * For toggling AudioBug's cues, use {@link #toggleAudioBugCues()}.
      * This is for setting the initial state of AudioBug's cues, not toggling them.
+     * </p>
+     * <p>
+     * This is called in {@link AudioBug_Init} when AudioBug initially starts to determine if AudioBug's cues should be enabled or not.
      * </p>
      *
      * @param value the value to set the class field to
