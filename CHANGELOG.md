@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.3.0-beta16] - 2026-12-25
+
+### Added
+
+- Added (very alpha) implementation of Parameter hint announcements.
+
 ## [0.3.0-beta15] - 2026-12-25
 
 ### Changed

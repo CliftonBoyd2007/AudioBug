@@ -1,4 +1,4 @@
-package com.cliftonboyd2007.audiobug.core.services.inlayBridge;
+package com.cliftonboyd2007.audiobug.core.services.inlay2ParamHintBridge;
 
 import com.cliftonboyd2007.audiobug.core.services.inlay2ParamHintBridge.ParameterInlayAnnouncer;
 import com.intellij.codeInsight.daemon.impl.ParameterHintsPresentationManager;
@@ -9,10 +9,10 @@ import org.jetbrains.annotations.NotNull;
 
 public class InlayListener implements InlayModel.Listener {
 
-    private final ParameterInlayAnnouncer parameterAnnouncer;
+    private final ParameterInlayAnnouncer parameterAnnouncer = new ParameterInlayAnnouncer();
 
-    public InlayListener(@NotNull final Project project) {
-        this.parameterAnnouncer = new ParameterInlayAnnouncer(project);
+    public InlayListener() {
+
     }
 
     @Override

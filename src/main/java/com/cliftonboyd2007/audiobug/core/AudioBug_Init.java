@@ -3,13 +3,16 @@ package com.cliftonboyd2007.audiobug.core;
 
 import com.cliftonboyd2007.audiobug.core.services.accessibility.FeedbackService;
 import com.cliftonboyd2007.audiobug.core.services.caretutils.listeners.CaretWatcher;
+import com.cliftonboyd2007.audiobug.core.services.inlay2ParamHintBridge.InlayListener;
 import com.intellij.openapi.application.ApplicationInfo;
 import com.intellij.openapi.editor.CaretModel;
 import com.intellij.openapi.editor.Editor;
+import com.intellij.openapi.editor.InlayModel;
 import com.intellij.openapi.editor.event.EditorFactoryEvent;
 import com.intellij.openapi.editor.event.EditorFactoryListener;
 import com.intellij.openapi.project.Project;
 import org.jetbrains.annotations.NotNull;
+import com.intellij.openapi.Disposable;
 
 /**
  * Initializes AudioBug for newly-created editor instances.
@@ -19,7 +22,7 @@ import org.jetbrains.annotations.NotNull;
  *
  * @author Clifton Boyd
  */
-public final class AudioBug_Init implements EditorFactoryListener {
+public final class AudioBug_Init implements EditorFactoryListener, Disposable {
     /**
      * Tracks the caret within an active editor.
      * <p>
@@ -29,6 +32,7 @@ public final class AudioBug_Init implements EditorFactoryListener {
      */
     private final CaretWatcher caretWatcher = new CaretWatcher();
 
+    private final InlayListener inlayListener = new InlayListener();
 
     /**
      * Indicates whether the version of the running IDE has been checked by AudioBug.
@@ -44,6 +48,7 @@ public final class AudioBug_Init implements EditorFactoryListener {
     public void editorCreated(@NotNull EditorFactoryEvent event) {
         CaretModel caretModel = event.getEditor().getCaretModel();
         caretModel.addCaretListener(this.caretWatcher);
+        inlayAnnouncerAwaker(event.getEditor());
         Project project = event.getEditor().getProject();
         if (!ideVersionHasBeenChecked) {
             if (project != null) {
@@ -85,4 +90,24 @@ public final class AudioBug_Init implements EditorFactoryListener {
                     true);
         }
     }
+
+    @Override
+    public void editorReleased(@NotNull final EditorFactoryEvent event) {
+        CaretModel caretModel = event.getEditor().getCaretModel();
+        caretModel.removeCaretListener(this.caretWatcher);
+
+    }
+
+    private void inlayAnnouncerAwaker(@NotNull final Editor currentEditor) {
+        InlayModel inlayModel = currentEditor.getInlayModel();
+        inlayModel.addListener(this.inlayListener, this);
+
+    }
+
+    @Override
+    public void dispose() {
+
+    }
+
+
 }

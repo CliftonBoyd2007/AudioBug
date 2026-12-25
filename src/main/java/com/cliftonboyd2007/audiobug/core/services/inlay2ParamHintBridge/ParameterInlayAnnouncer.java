@@ -10,15 +10,11 @@ import org.jetbrains.annotations.NotNull;
 public class ParameterInlayAnnouncer {
 
 
-
-
     /**
      * Constructor.
-     *
-     * @param project the project from which we obtain other required services as needed
      */
-    public ParameterInlayAnnouncer(@NotNull final Project project) {
-        this.project = project;
+    public ParameterInlayAnnouncer() {
+
     }
 
 
@@ -28,6 +24,7 @@ public class ParameterInlayAnnouncer {
         FeedbackService feedbackService = FeedbackService.getInstance();
 
         if (hintText == null) {
+            // Debug message. Remove for public release.
             feedbackService.announce("Hint is null.", true);
             return;
         }
