@@ -1,4 +1,4 @@
-﻿package com.cliftonboyd2007.audiobug.core.actions;
+package com.cliftonboyd2007.audiobug.core.actions;
 
 import com.cliftonboyd2007.audiobug.core.services.inlay2ParamHintBridge.ParameterInlayAnnouncer;
 import com.intellij.openapi.actionSystem.AnAction;
