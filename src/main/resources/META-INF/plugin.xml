@@ -48,7 +48,7 @@
                 class="com.cliftonboyd2007.audiobug.core.actions.RepeatLastSpokenInlayHintAction"
                 text="Repeat Last Spoken Parameter Hint"
                 description="Repeat the last parameter hint that was spoken by AudioBug.">
-            <keyboard-shortcut keymap="$default" first-keystroke="shift ALT ctrl SPACE"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt H"/>
         </action>
     </actions>
     <!--    <resource-bundle>messages.MyMessageBundle</resource-bundle>-->

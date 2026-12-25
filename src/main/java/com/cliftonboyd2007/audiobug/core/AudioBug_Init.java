@@ -4,6 +4,7 @@ package com.cliftonboyd2007.audiobug.core;
 import com.cliftonboyd2007.audiobug.core.services.accessibility.FeedbackService;
 import com.cliftonboyd2007.audiobug.core.services.caretutils.listeners.CaretWatcher;
 import com.cliftonboyd2007.audiobug.core.services.inlay2ParamHintBridge.InlayListener;
+import com.cliftonboyd2007.audiobug.core.services.inlay2ParamHintBridge.ParameterInlayAnnouncer;
 import com.intellij.openapi.application.ApplicationInfo;
 import com.intellij.openapi.editor.CaretModel;
 import com.intellij.openapi.editor.Editor;
@@ -100,7 +101,7 @@ public final class AudioBug_Init implements EditorFactoryListener, Disposable {
 
     private void inlayAnnouncerAwaker(@NotNull final Editor currentEditor) {
         InlayModel inlayModel = currentEditor.getInlayModel();
-        inlayModel.addListener(this.inlayListener, this);
+        inlayModel.addListener(this.inlayListener, ParameterInlayAnnouncer.getInstance());
 
     }
 
