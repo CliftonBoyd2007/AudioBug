@@ -9,6 +9,11 @@ import com.intellij.openapi.editor.Inlay;
 import com.intellij.openapi.project.Project;
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * Application-level service for announcing parameter hints with the active screen reader.
+ *
+ * @author Clifton Clifton Boyd
+ */
 @Service(Service.Level.APP)
 public final class ParameterInlayAnnouncer implements Disposable {
 
@@ -32,7 +37,13 @@ public final class ParameterInlayAnnouncer implements Disposable {
 
     /**
      * Announces the hint text of the provided inlay.
-     * @param inlay the inlay whose hint text we want to announce
+     * <p>
+     * Note to self:
+     * This current implementation causes slight UI jitter right before an inlay hint is spoken aloud. Please investigate this as it is not pleasant to use.
+     * Additionally, the inlay hint is only read when the first character of an argument name is typed in a method call that takes arguments. That's not the behavior I wanted, but it will do for the time being.
+     * </p>
+     *
+     * @param inlay the inlay whose hint text is to be announced
      */
     public void announceInlay(@NotNull final Inlay<?> inlay) {
         ParameterHintsPresentationManager presentationManager = ParameterHintsPresentationManager.getInstance();

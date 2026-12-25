@@ -99,6 +99,11 @@ public final class AudioBug_Init implements EditorFactoryListener, Disposable {
 
     }
 
+    /**
+     * Attaches the inlay listener to the inlay model of the current editor instance.
+     *
+     * @param currentEditor the editor whose inlay model is to be listened to for events
+     */
     private void inlayAnnouncerAwaker(@NotNull final Editor currentEditor) {
         InlayModel inlayModel = currentEditor.getInlayModel();
         inlayModel.addListener(inlayListener, ParameterInlayAnnouncer.getInstance());
