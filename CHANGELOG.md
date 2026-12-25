@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.3.0-beta18] - 2026-12-25
+
+### Added
+
+- Added action for repeating the last spoken parameter hint. The shortcut is Ctrl + Shift + Space.
+
 ## [0.3.0-beta17] - 2026-12-25
 
 ### Added
