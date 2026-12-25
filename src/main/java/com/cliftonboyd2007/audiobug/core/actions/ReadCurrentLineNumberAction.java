@@ -28,7 +28,7 @@ public class ReadCurrentLineNumberAction extends AnAction {
         Project project = event.getProject();
         assert project != null;
         CaretStateService caretStateService = project.getService(CaretStateService.class);
-        FeedbackService feedbackService = project.getService(FeedbackService.class);
+        FeedbackService feedbackService = FeedbackService.getInstance();
         feedbackService.announce(String.format("Line %d", caretStateService.getUserFacingLineNum()), true);
     }
 }

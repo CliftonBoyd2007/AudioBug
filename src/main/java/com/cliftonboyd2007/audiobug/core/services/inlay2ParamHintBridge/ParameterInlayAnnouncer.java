@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 public class ParameterInlayAnnouncer {
 
 
-    private final Project project;
+
 
     /**
      * Constructor.
@@ -25,7 +25,7 @@ public class ParameterInlayAnnouncer {
     public void announceInlay(@NotNull final Inlay<?> inlay) {
         ParameterHintsPresentationManager presentationManager = ParameterHintsPresentationManager.getInstance();
         String hintText = presentationManager.getHintText(inlay);
-        FeedbackService feedbackService = this.project.getService(FeedbackService.class);
+        FeedbackService feedbackService = FeedbackService.getInstance();
 
         if (hintText == null) {
             feedbackService.announce("Hint is null.", true);

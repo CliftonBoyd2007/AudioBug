@@ -89,7 +89,7 @@ public final class HighlightAnnouncerService {
      * </p>
      */
     private void announceHighlightType() {
-        FeedbackService feedbackService = this.project.getService(FeedbackService.class);
+        FeedbackService feedbackService = FeedbackService.getInstance();
         if (shouldAnnounceError()) {
             feedbackService.playCue(Cue.ERROR);
             feedbackService.announce("Error.", false);
@@ -118,7 +118,7 @@ public final class HighlightAnnouncerService {
      */
     private void announceHighlightDescription(int indexOfHighlight) {
 
-        FeedbackService feedbackService = this.project.getService(FeedbackService.class);
+        FeedbackService feedbackService = FeedbackService.getInstance();
         if (this.errors.isEmpty() && this.warnings.isEmpty()) {
             feedbackService.announce("No errors or warnings.", true);
             return;

@@ -47,7 +47,7 @@ public final class PsiSpeakerService {
      * </p>
      */
     public void speakPsiElement() {
-        FeedbackService feedbackService = this.project.getService(FeedbackService.class);
+        FeedbackService feedbackService = FeedbackService.getInstance();
         PsiService psiService = this.project.getService(PsiService.class);
         PsiElement elementToSpeak_Leaf = psiService.getPsiElementAtCaret();
 

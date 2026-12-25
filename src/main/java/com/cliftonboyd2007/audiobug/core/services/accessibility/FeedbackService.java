@@ -47,7 +47,7 @@ public final class FeedbackService {
      * <p>
      * Please do not call this yourself.
      * This exists for the IntelliJ Platform so that it can construct this service when it is required.
-     * To obtain this service elsewhere, use {@link Project#getService(Class)}.
+     * To obtain this service elsewhere, use {@link #getInstance()}.
      * </p>
      */
     public FeedbackService() {
@@ -135,7 +135,7 @@ public final class FeedbackService {
     /**
      * @return the FeedbackService instance for the currently running application
      */
-    public @NotNull static FeedbackService getInstance() {
+    public static @NotNull FeedbackService getInstance() {
         return ApplicationManager.getApplication().getService(FeedbackService.class);
     }
 

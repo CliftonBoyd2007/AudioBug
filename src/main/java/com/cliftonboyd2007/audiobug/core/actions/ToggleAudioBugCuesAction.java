@@ -25,7 +25,7 @@ public class ToggleAudioBugCuesAction extends AnAction {
     public void actionPerformed(@NotNull final AnActionEvent event) {
         Project project = event.getProject();
         assert project != null;
-        FeedbackService feedbackService = project.getService(FeedbackService.class);
+        FeedbackService feedbackService = FeedbackService.getInstance();
 
         /*
         If this is true, then AudioBug's cues were originally disabled. If it was false, they were originally enabled, and will be disabled on the next call to feedbackService.toggleIsAudioBugCuesDisabled().

@@ -65,7 +65,7 @@ public final class AudioBug_Init implements EditorFactoryListener {
         ApplicationInfo applicationInfo = ApplicationInfo.getInstance();
         String ideMajorVersionString = applicationInfo.getMajorVersion();
         String ideMinorVersionString = applicationInfo.getMinorVersionMainPart();
-        FeedbackService feedbackService = project.getService(FeedbackService.class);
+        FeedbackService feedbackService = FeedbackService.getInstance();
 
         // We convert the IDE major version to an Integer because we need to be able to use < and > operators.
         // Or we try to, anyway.
