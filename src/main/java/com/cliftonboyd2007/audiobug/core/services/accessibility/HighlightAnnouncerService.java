@@ -157,5 +157,15 @@ public final class HighlightAnnouncerService {
 
     }
 
+    /**
+     * Return the HighlightAnnouncerService instance for the given project.
+     *
+     * @param project the project from which this service is to be obtained
+     * @return the HighlightAnnouncerService instance
+     */
+    public static @NotNull HighlightAnnouncerService getInstance(@NotNull final Project project) {
+        return project.getService(HighlightAnnouncerService.class);
+    }
+
 
 }

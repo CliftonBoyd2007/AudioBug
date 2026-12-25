@@ -72,4 +72,14 @@ public final class HighlightStateService {
         return Collections.unmodifiableList(this.warnings);
     }
 
+    /**
+     * Return the HighlightStateService instance for the given project.
+     *
+     * @param project the project from which this service is to be obtained
+     * @return the HighlightStateService instance
+     */
+    public static @NotNull HighlightStateService getInstance(@NotNull final Project project) {
+        return project.getService(HighlightStateService.class);
+    }
+
 }
