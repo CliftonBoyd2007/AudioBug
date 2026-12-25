@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.3.0-beta 19] - 2026-12-25
+
+### Fixed
+
+- Fixed bug that caused more than one ParameterInlayAnnouncer to exist.
+
 ## [0.3.0-beta18] - 2026-12-25
 
 ### Added

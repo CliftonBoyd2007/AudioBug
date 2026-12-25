@@ -1,5 +1,6 @@
 package com.cliftonboyd2007.audiobug.core.services.inlay2ParamHintBridge;
 
+import I.h.P;
 import com.cliftonboyd2007.audiobug.core.services.inlay2ParamHintBridge.ParameterInlayAnnouncer;
 import com.intellij.codeInsight.daemon.impl.ParameterHintsPresentationManager;
 import com.intellij.openapi.editor.Inlay;
@@ -9,8 +10,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class InlayListener implements InlayModel.Listener {
 
-    private final ParameterInlayAnnouncer parameterAnnouncer = new ParameterInlayAnnouncer();
-
 
     public InlayListener() {
 
@@ -19,9 +18,10 @@ public class InlayListener implements InlayModel.Listener {
     @Override
     public void onAdded(@NotNull final Inlay<?> inlay) {
         ParameterHintsPresentationManager presentationManager = ParameterHintsPresentationManager.getInstance();
+        ParameterInlayAnnouncer inlayAnnouncer = ParameterInlayAnnouncer.getInstance();
 
         if (presentationManager.isParameterHint(inlay)) {
-            this.parameterAnnouncer.announceInlay(inlay);
+            inlayAnnouncer.announceInlay(inlay);
         } else {
             return;
         }
@@ -30,9 +30,9 @@ public class InlayListener implements InlayModel.Listener {
     @Override
     public void onUpdated(@NotNull final Inlay<?> inlay) {
         ParameterHintsPresentationManager presentationManager = ParameterHintsPresentationManager.getInstance();
-
+        ParameterInlayAnnouncer inlayAnnouncer = ParameterInlayAnnouncer.getInstance();
         if (presentationManager.isParameterHint((inlay))) {
-            this.parameterAnnouncer.announceInlay(inlay);
+            inlayAnnouncer.announceInlay(inlay);
         }
 
 
