@@ -135,6 +135,7 @@ public class LineHighlightLocator {
         CaretStateService caretStateService = this.project.getService(CaretStateService.class);
         LineOffsetRange lineOffsets = caretStateService.getLineOffsets();
         DaemonCodeAnalyzerEx.processHighlights(this.document, this.project, HighlightSeverity.WARNING, lineOffsets.getStartOffset(), lineOffsets.getEndOffset(), highlightProcessor);
+
     }
 
 

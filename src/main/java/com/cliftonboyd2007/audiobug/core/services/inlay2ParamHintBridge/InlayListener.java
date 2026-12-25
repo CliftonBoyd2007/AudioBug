@@ -11,6 +11,7 @@ public class InlayListener implements InlayModel.Listener {
 
     private final ParameterInlayAnnouncer parameterAnnouncer = new ParameterInlayAnnouncer();
 
+
     public InlayListener() {
 
     }
@@ -31,8 +32,9 @@ public class InlayListener implements InlayModel.Listener {
         ParameterHintsPresentationManager presentationManager = ParameterHintsPresentationManager.getInstance();
 
         if (presentationManager.isParameterHint((inlay))) {
-            this.parameterAnnouncer.announceInlay((inlay));
+            this.parameterAnnouncer.announceInlay(inlay);
         }
+
 
     }
 }
