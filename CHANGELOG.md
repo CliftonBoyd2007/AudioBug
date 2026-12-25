@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.3.0-beta17] - 2026-12-25
+
+### Added
+
+- Added announcement for when existing inlays update on the screen.
+
 ## [0.3.0-beta16] - 2026-12-25
 
 ### Added

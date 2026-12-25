@@ -28,6 +28,11 @@ public class InlayListener implements InlayModel.Listener {
 
     @Override
     public void onUpdated(@NotNull final Inlay<?> inlay) {
+        ParameterHintsPresentationManager presentationManager = ParameterHintsPresentationManager.getInstance();
+
+        if (presentationManager.isParameterHint((inlay))) {
+            this.parameterAnnouncer.announceInlay((inlay));
+        }
 
     }
 }
