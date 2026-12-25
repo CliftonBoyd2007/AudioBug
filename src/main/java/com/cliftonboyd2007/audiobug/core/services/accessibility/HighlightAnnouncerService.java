@@ -93,7 +93,7 @@ public final class HighlightAnnouncerService {
         if (shouldAnnounceError()) {
             feedbackService.playCue(Cue.ERROR);
             feedbackService.announce("Error.", false);
-            feedbackService.announce("")
+            
         } else if (shouldAnnounceWarning()) {
             feedbackService.playCue(Cue.WARNING);
             feedbackService.announce("Warning.", false);
