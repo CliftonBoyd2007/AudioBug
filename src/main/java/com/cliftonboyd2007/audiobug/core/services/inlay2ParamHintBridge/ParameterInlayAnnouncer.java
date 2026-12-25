@@ -13,16 +13,27 @@ import org.jetbrains.annotations.NotNull;
 public final class ParameterInlayAnnouncer implements Disposable {
 
 
+    /**
+     * The last inlay text that was spoken by AudioBug.
+     */
     private String lastSpokenHint;
 
     /**
      * Constructor.
+     * <p>
+     * Please do not call this yourself.
+     * This exists for the IntelliJ Platform so that it can lazily construct this service.
+     * To obtain this service elsewhere, use {@link #getInstance()}.
+     * </p>
      */
     public ParameterInlayAnnouncer() {
 
     }
 
-
+    /**
+     * Announces the hint text of the provided inlay.
+     * @param inlay the inlay whose hint text we want to announce
+     */
     public void announceInlay(@NotNull final Inlay<?> inlay) {
         ParameterHintsPresentationManager presentationManager = ParameterHintsPresentationManager.getInstance();
         String hintText = presentationManager.getHintText(inlay);
@@ -60,7 +71,9 @@ public final class ParameterInlayAnnouncer implements Disposable {
 
     }
 
-
+    /**
+     * Vessel for disposing of the InlayListener when this object is disposed.
+     */
     @Override
     public void dispose() {
     }

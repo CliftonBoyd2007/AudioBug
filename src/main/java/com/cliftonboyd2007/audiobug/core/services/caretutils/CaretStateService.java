@@ -35,17 +35,14 @@ public final class CaretStateService {
      */
     private final LineOffsetRange lineOffsetRange = new LineOffsetRange();
 
-    /**
-     * the project from which we obtain required services.
-     */
-    private Project project; 
+
 
     /**
      * Constructor.
      * <p>
      * Please do not call this yourself.
      * This exists for the IntelliJ Platform so that it can construct this service when it is required.
-     * To obtain this service elsewhere, use {@link Project#getService(Class)}.
+     * To obtain this service elsewhere, use {@link #getInstance(Project)}.
      * </p>
      */
     public CaretStateService(@NotNull final Project project) {
@@ -62,17 +59,12 @@ public final class CaretStateService {
         this.currentLineNum = event.getNewPosition().line;
         updateCaretOffset(event);
         updateLineOffsets();
-        updatePsiService(event);
+
     }
 
-    private void updatePsiService(@NotNull final CaretEvent event) {
-        PsiService psiService = this.project.getService(PsiService.class);
-        psiService.update(event);
-    }
 
     /**
      * Updates the stored start and end offsets for the caret's current line.
-     *
      */
     private void updateLineOffsets() {
         int startOffset = this.document.getLineStartOffset(this.currentLineNum);
@@ -135,5 +127,15 @@ public final class CaretStateService {
      */
     public @NotNull LineOffsetRange getLineOffsets() {
         return this.lineOffsetRange;
+    }
+
+    /**
+     * Returns the CaretStateService instance for the given project.
+     *
+     * @param project the project from which this service is to be obtained
+     * @return the CaretStateService instance
+     */
+    public static @NotNull CaretStateService getInstance(@NotNull final Project project) {
+        return project.getService(CaretStateService.class);
     }
 }

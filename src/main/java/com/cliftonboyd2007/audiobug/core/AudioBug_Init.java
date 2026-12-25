@@ -101,7 +101,7 @@ public final class AudioBug_Init implements EditorFactoryListener, Disposable {
 
     private void inlayAnnouncerAwaker(@NotNull final Editor currentEditor) {
         InlayModel inlayModel = currentEditor.getInlayModel();
-        inlayModel.addListener(this.inlayListener, ParameterInlayAnnouncer.getInstance());
+        inlayModel.addListener(inlayListener, ParameterInlayAnnouncer.getInstance());
 
     }
 
