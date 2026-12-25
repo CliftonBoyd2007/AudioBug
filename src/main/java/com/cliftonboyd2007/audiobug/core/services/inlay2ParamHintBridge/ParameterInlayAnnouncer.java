@@ -7,7 +7,7 @@ import com.intellij.openapi.project.Project;
 import org.jetbrains.annotations.NotNull;
 
 
-public class ParameterHintAnnouncerUtil {
+public class ParameterInlayAnnouncer {
 
 
     private final Project project;
@@ -17,7 +17,7 @@ public class ParameterHintAnnouncerUtil {
      *
      * @param project the project from which we obtain other required services as needed
      */
-    public ParameterHintAnnouncerUtil(@NotNull final Project project) {
+    public ParameterInlayAnnouncer(@NotNull final Project project) {
         this.project = project;
     }
 

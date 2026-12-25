@@ -2,6 +2,7 @@ package com.cliftonboyd2007.audiobug.core.services.accessibility;
 
 
 import com.cliftonboyd2007.audiobug.core.AudioBug_Init;
+import com.intellij.openapi.application.ApplicationManager;
 import com.intellij.openapi.components.Service;
 import com.cliftonboyd2007.audiobug.audioutils.CuePlayer;
 import com.intellij.openapi.editor.event.EditorFactoryEvent;
@@ -23,7 +24,7 @@ import org.jetbrains.annotations.NotNull;
  *
  * @author Clifton Boyd
  */
-@Service(Service.Level.PROJECT)
+@Service(Service.Level.APP)
 public final class FeedbackService {
     private final CuePlayer player = new CuePlayer();
 
@@ -129,6 +130,13 @@ public final class FeedbackService {
      */
     public boolean getIsAudioBugCuesDisabled() {
         return this.isAudioBugCuesDisabled;
+    }
+
+    /**
+     * @return the FeedbackService instance for the currently running application
+     */
+    public @NotNull static FeedbackService getInstance() {
+        return ApplicationManager.getApplication().getService(FeedbackService.class);
     }
 
 }
